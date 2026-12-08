@@ -1,0 +1,24 @@
+# chloeyscience.cc.cd - VoidRev root configuration
+DirectoryIndex index.php index.html
+
+<IfModule mod_autoindex.c>
+Options -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# AssetDelivery pretty paths: /asset/<id>, /Asset/<id>, /v1/asset/<id>
+RewriteRule ^[Aa]sset/([0-9]+)/?$ /asset/?id=$1 [L,QSA]
+RewriteRule ^v1/asset/([0-9]+)/?$ /v1/asset/?id=$1 [L,QSA]
+
+# The thumbnails host was folded into the main domain: serve root-level hashes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([0-9a-f]{32})\.png$ /thumbnails/$1.png [L]
+
+# Enforce HTTPS (works behind a proxy that sets X-Forwarded-Proto)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>

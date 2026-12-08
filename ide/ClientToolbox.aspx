@@ -1,0 +1,1 @@
+<script>window.location.replace("https://chloeyscience.cc.cd/ide/clienttoolbox")</script>
